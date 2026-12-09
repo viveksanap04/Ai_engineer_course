@@ -1,31 +1,32 @@
-import os
-from pathlib import Path
+import os 
 from dotenv import load_dotenv
 from groq import Groq
 
+
 load_dotenv()
-my_api_key=os.getenv("GROQ_API_KEY")
+my_api_key=os.getenv("GROQ_api_key")
 
 if not my_api_key:
-    raise ValueError("API key kaha hai bhai")
+       raise ValueError("API key kaha hai bhai")
+
 
 client=Groq(api_key=my_api_key)
+model="openai/gpt-oss-120b"
 
-model = "openai/gpt-oss-120b"
+
 role="user"
-prompt="Do you know Padho with Pratyush"
-# message me role and content
-message={
-    "role": role,
-    "content": prompt
-}
+prompt="Do you know Vivek Sanap?"
 
+message = {
+     "role":role,
+     "content":prompt}
 messages=[message]
-
-response=client.chat.completions.create(model=model, messages=messages)
+response=client.chat.completions.create(model=model,messages=messages)    
 print(response)
 
-print("#######################################")
+
+print("###########################333")
 
 answer=response.choices[0].message.content
 print(answer)
+
